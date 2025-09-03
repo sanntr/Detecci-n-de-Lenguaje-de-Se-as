@@ -26,7 +26,7 @@ CONFIG_PATH = MODEL_PATH + '/my_ssd_mobnet/pipeline.config'
 CHECKPOINT_PATH = MODEL_PATH + '/my_ssd_mobnet/'
 CUSTOM_MODEL_NAME = 'my_ssd_mobnet'
 
-# Definir etiquetas
+# Definir las etiquetas para las señas a detectar
 labels = [
     {'name': 'comida', 'id': 1},
     {'name': 'esposo', 'id': 2},
@@ -34,7 +34,7 @@ labels = [
     {'name': 'hola', 'id': 4}
 ]
 
-# Crear carpeta de anotaciones si no existe
+# Crear el directorio de anotaciones si no existe
 if not os.path.exists(ANNOTATION_PATH):
     os.makedirs(ANNOTATION_PATH)
 
@@ -46,11 +46,11 @@ with open(ANNOTATION_PATH + '/label_map.pbtxt', 'w') as f:
         f.write('\tid:{}\n'.format(label['id']))
         f.write('}\n')
 
-# Descargar el modelo preentrenado
+# Descargar el modelo pre-entrenado de TensorFlow Model Zoo
 url = 'http://download.tensorflow.org/models/object_detection/tf2/20200711/ssd_mobilenet_v2_fpnlite_320x320_coco17_tpu-8.tar.gz'
 filename = wget.download(url, out=PRETRAINED_MODEL_PATH)
 
-# Mover y extraer el archivo descargado
+# Mover y extraer el archivo comprimido del modelo
 tar_path = os.path.join(PRETRAINED_MODEL_PATH, 'ssd_mobilenet_v2_fpnlite_320x320_coco17_tpu-8.tar.gz')
 subprocess.run(['tar', '-zxvf', tar_path, '-C', PRETRAINED_MODEL_PATH])
 

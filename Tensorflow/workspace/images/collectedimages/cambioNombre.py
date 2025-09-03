@@ -31,6 +31,6 @@ def renombrar_archivos_incrementales(carpeta, base_nombre):
         print(f"Error: {e}")
 
 # Ejemplo de uso
-carpeta = "RealTimeObjectDetection/Tensorflow/workspace/images/collectedimages/Te amo"  # Cambia esto por tu carpeta
-base_nombre = "Te amo"  # Cambia esto al nombre base deseado
+carpeta = "RealTimeObjectDetection/Tensorflow/workspace/images/collectedimages/Te amo"  # Cambiar esto por tu carpeta
+base_nombre = "Te amo"  # Cambiar esto al nombre base deseado
 renombrar_archivos_incrementales(carpeta, base_nombre)

@@ -20,11 +20,11 @@ CHECKPOINT_PATH = MODEL_PATH + '/my_ssd_mobnet/'
 CUSTOM_MODEL_NAME = 'my_ssd_mobnet'
 category_index = label_map_util.create_category_index_from_labelmap(ANNOTATION_PATH + '/label_map.pbtxt')
 
-# Load pipeline config and build a detection model
+# Cargar la configuración del pipeline y construir el modelo de detección
 configs = config_util.get_configs_from_pipeline_file(CONFIG_PATH)
 detection_model = model_builder.build(model_config=configs['model'], is_training=False)
 
-# Restore checkpoint
+# Restaurar el punto de control (checkpoint) del modelo
 ckpt = tf.compat.v2.train.Checkpoint(model=detection_model)
 ckpt.restore(os.path.join(CHECKPOINT_PATH, 'ckpt-6')).expect_partial()
 
@@ -35,16 +35,14 @@ def detect_fn(image):
     detections = detection_model.postprocess(prediction_dict, shapes)
     return detections
 
-# Setup capture
-cap = cv2.VideoCapture(0)
+# Configurar la captura de video
+cap = cv2.VideoCapture(0)  # 0 representa la cámara web predeterminada
 
-    # cv2.namedWindow('object detection', cv2.WINDOW_NORMAL)
-    # cv2.resizeWindow('object detection', 1600, 900)
-
- 
+    # cv2.namedWindow('Detección de Señas', cv2.WINDOW_NORMAL)
+    # cv2.resizeWindow('Detección de Señas', 1600, 900)
 
 while True:
-    ret, frame = cap.read()  # Capture frame from video feed
+    ret, frame = cap.read()  # Capturar frame del video
     if not ret:
         print("Error: Failed to capture image")
         break
@@ -83,6 +81,6 @@ while True:
     if cv2.waitKey(1) & 0xFF == ord('q'):  # Exit loop when 'q' is pressed
         break
 
-# Release the capture and close windows
+# Liberar la cámara y cerrar todas las ventanas
 cap.release()
 cv2.destroyAllWindows()
